@@ -230,6 +230,10 @@ ul { list-style: none; }
   padding-inline: 1rem;
 }
 
+.loader__text-line {
+  display: inline;
+}
+
 @keyframes loaderPulse {
   0%, 100% { opacity: 0.85; }
   50% { opacity: 1; }
@@ -1523,15 +1527,28 @@ ul { list-style: none; }
 
 @media (max-width: 991px) {
   :root {
-    --header-h: 70px;
+    --header-h: 56px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --header-offset: calc(var(--header-h) + var(--safe-top));
     --container: min(100%, 100% - 2rem);
     --section-pad: clamp(3.25rem, 8vw, 4.5rem);
+  }
+
+  html {
+    scroll-padding-top: var(--header-offset);
   }
 
   .container {
     width: 100%;
     max-width: 100%;
-    padding-inline: 1.15rem;
+    padding-inline: 1rem;
+  }
+
+  .header .nav.container {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: 0.875rem;
   }
 
   main {
@@ -1563,54 +1580,79 @@ ul { list-style: none; }
   }
 
   /* ---- Loader (mobile) ---- */
+  .loader {
+    padding: var(--safe-top) 1rem env(safe-area-inset-bottom, 1rem);
+  }
+
   .loader__inner {
     width: 100%;
-    padding: 1.5rem;
-    padding-top: max(1.5rem, env(safe-area-inset-top));
-    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    max-width: 20rem;
+    margin-inline: auto;
+    padding: 0.5rem;
   }
 
   .loader__logo {
-    font-size: clamp(2rem, 11vw, 2.75rem);
-    letter-spacing: 0.22em;
-    margin-bottom: 1.5rem;
+    font-size: clamp(1.75rem, 9vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
+    margin-bottom: 1.25rem;
     animation: none;
     opacity: 1;
-    text-shadow: 0 0 40px rgba(201, 169, 98, 0.35);
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: clip;
+    text-shadow: 0 0 32px rgba(201, 169, 98, 0.4);
   }
 
   .loader__bar {
-    width: min(260px, 78vw);
+    width: min(200px, 70vw);
     height: 3px;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1rem;
   }
 
   .loader__progress {
-    animation-duration: 1.25s;
+    animation-duration: 1.2s;
   }
 
   .loader__text {
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    color: rgba(245, 245, 240, 0.9);
-    max-width: 16rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: rgba(245, 245, 240, 0.92);
+    max-width: 100%;
+    padding-inline: 0.25rem;
+    line-height: 1.5;
+  }
+
+  .loader__text-line {
+    display: block;
   }
 
   /* ---- Navbar (mobile) ---- */
   .header {
-    height: var(--header-h);
-    background: rgba(8, 8, 8, 0.94);
+    height: var(--header-offset);
+    min-height: var(--header-offset);
+    padding-top: var(--safe-top);
+    box-sizing: border-box;
+    background: rgba(8, 8, 8, 0.96);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 1px 0 rgba(201, 169, 98, 0.2);
-    padding-top: env(safe-area-inset-top, 0);
+    box-shadow: 0 1px 0 rgba(201, 169, 98, 0.22);
   }
 
   .header.scrolled {
     background: rgba(8, 8, 8, 0.98);
   }
 
+  .header:not(.scrolled) {
+    background: rgba(8, 8, 8, 0.96);
+  }
+
   .header:not(.scrolled) .nav__logo-text {
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
     color: var(--gold-light);
   }
 
@@ -1618,51 +1660,62 @@ ul { list-style: none; }
     background-color: var(--gold-light);
   }
 
-  .header:not(.scrolled) .nav__link {
-    color: rgba(245, 245, 240, 0.9);
-  }
-
   .nav {
-    padding-inline: 0;
-    gap: 0.5rem;
+    height: var(--header-h);
     min-height: var(--header-h);
+    padding-inline: 0;
+    gap: 0.625rem;
+    align-items: center;
   }
 
   .nav__logo {
     position: relative;
     z-index: 1002;
-    flex-shrink: 1;
+    flex: 1 1 auto;
     min-width: 0;
-    max-width: calc(100% - 56px);
+    overflow: hidden;
   }
 
   .nav__logo-text {
-    font-size: 1.15rem;
+    display: block;
+    font-size: clamp(0.95rem, 4.2vw, 1.125rem);
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
+    line-height: 1;
     background: none;
     -webkit-background-clip: unset;
     background-clip: unset;
     color: var(--gold-light);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .nav__toggle {
     display: flex;
     margin-left: auto;
     order: 2;
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    background: rgba(12, 12, 12, 0.9);
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    gap: 5px;
+    background: rgba(14, 14, 14, 0.95);
     border: 1.5px solid var(--gold);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
   }
 
   .nav__toggle-bar {
-    width: 24px;
-    height: 3px;
+    width: 20px;
+    height: 2.5px;
     background-color: var(--gold-light);
+  }
+
+  .nav__toggle.active .nav__toggle-bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+
+  .nav__toggle.active .nav__toggle-bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
   }
 
   .nav__menu {
@@ -1677,8 +1730,8 @@ ul { list-style: none; }
     align-items: stretch;
     justify-content: flex-start;
     gap: 0;
-    padding: calc(var(--header-h) + 1.5rem) 1.75rem 2rem;
-    padding-top: max(calc(var(--header-h) + 1.5rem), env(safe-area-inset-top));
+    padding: 1.75rem;
+    padding-top: calc(var(--header-offset) + 1.25rem);
     padding-bottom: max(2rem, env(safe-area-inset-bottom));
     margin: 0;
     background: rgba(10, 10, 10, 0.98);
@@ -1731,7 +1784,7 @@ ul { list-style: none; }
     justify-content: center;
     align-items: stretch;
     padding: 0;
-    padding-top: var(--header-h);
+    padding-top: var(--header-offset);
     box-sizing: border-box;
   }
 
@@ -2113,35 +2166,32 @@ ul { list-style: none; }
 
 @media (max-width: 480px) {
   :root {
-    --header-h: 64px;
+    --header-h: 52px;
   }
 
-  .container {
-    padding-inline: 1rem;
-  }
-
-  .header {
-    height: var(--header-h);
-  }
-
-  .nav__logo-text {
-    font-size: 1rem;
-    letter-spacing: 0.1em;
+  .header .nav.container {
+    padding-inline: 0.75rem;
   }
 
   .nav__toggle {
-    width: 46px;
-    height: 46px;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
   }
 
   .loader__logo {
-    font-size: 1.85rem;
-    letter-spacing: 0.18em;
+    font-size: 1.65rem;
+    letter-spacing: 0.08em;
+    padding-left: 0.08em;
   }
 
   .loader__text {
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
+  .loader__bar {
+    width: min(180px, 65vw);
   }
 
   .menu__filter {
