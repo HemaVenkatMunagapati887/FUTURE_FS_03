@@ -21,12 +21,12 @@ VELORA is a single-page marketing and reservation website designed to feel like 
 - Matte black, charcoal, and gold luxury color palette
 - Large display typography (Cormorant Garamond + Outfit)
 - Glassmorphism cards and premium hover states
-- Fully responsive, mobile-first layout
+- **Mobile responsive** via standard CSS `@media` queries (works on live deployment)
 
 ### Sections
 | Section | Description |
 |--------|-------------|
-| **Hero** | Cinematic full-screen background with Ken Burns animation, shimmer, grain, and parallax |
+| **Hero** | Full-screen background image with call-to-action buttons |
 | **About** | Split layout with story, chef imagery, and animated stat counters |
 | **Menu** | Filterable signature dishes (Starters, Main, Desserts, Drinks) |
 | **Gallery** | Masonry-style image grid with hover overlays |
@@ -92,28 +92,7 @@ Task-03/
 
 ## Getting Started
 
-### Prerequisites
-- Any modern web browser (Chrome, Firefox, Edge, Safari)
-- Optional: Python or Node.js for a local server
-
-### Run Locally
-
-**Option 1 — Direct open**  
-Double-click `index.html` or open it in your browser.
-
-**Option 2 — Local server (recommended)**
-
-Using Python:
-```bash
-cd Task-03
-python -m http.server 8080
-```
-Then visit: `http://localhost:8080`
-
-Using Node.js (npx):
-```bash
-npx serve .
-```
+Open `index.html` in a browser, or deploy to a live host (see **Deploy live** above). Responsive behavior is identical locally and on production.
 
 ---
 

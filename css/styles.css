@@ -611,16 +611,24 @@ ul { list-style: none; }
   margin-bottom: 1.75rem;
 }
 
-.about__visual {
-  position: relative;
-  min-height: 420px;
-  max-width: 540px;
-  width: 100%;
-  margin: 0 auto 3rem;
+/* Desktop: text left | images right */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
 }
 
 .about__content {
-  max-width: 720px;
+  max-width: 560px;
+}
+
+.about__visual {
+  position: relative;
+  min-height: 500px;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
 }
 
 .about__lead {
@@ -1488,7 +1496,74 @@ ul { list-style: none; }
   background: rgba(201, 169, 98, 0.12);
 }
 
-/* ---- Responsive ---- */
+/* ==========================================================================
+   RESPONSIVE LAYOUT — CSS Media Queries
+   Works the same on live hosting (GitHub Pages, Netlify, Vercel, etc.)
+   No separate mobile app or local-only setup required.
+
+   Breakpoints:
+   • max-width: 1200px — large tablets / small laptops
+   • max-width: 1024px — tablets
+   • max-width: 991px  — phones & small tablets (mobile navigation)
+   • max-width: 480px  — small phones
+   ========================================================================== */
+
+/* Desktop: horizontal navigation (min-width 992px) */
+@media (min-width: 992px) {
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__menu {
+    display: flex;
+    position: static;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    padding: 0;
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    transform: none;
+    overflow: visible;
+  }
+
+  .nav__menu li {
+    width: auto;
+    border-bottom: none;
+  }
+
+  .nav__link {
+    display: inline-flex;
+    width: auto;
+    min-height: unset;
+    padding: 0;
+    font-size: 0.8rem;
+  }
+
+  .header {
+    height: var(--header-h);
+    padding-top: 0;
+    min-height: unset;
+  }
+
+  .header:not(.scrolled) {
+    background: transparent;
+  }
+
+  .nav__logo-text {
+    font-size: 1.75rem;
+    letter-spacing: 0.25em;
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
 @media (max-width: 1200px) {
   .menu__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1881,16 +1956,28 @@ ul { list-style: none; }
     display: none;
   }
 
-  /* ---- About / Our Story (mobile) ---- */
+  /* ---- About / Our Story (mobile: image top, text below) ---- */
   .about .section__header {
     text-align: left;
     margin-bottom: 1.25rem;
   }
 
+  .about__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
   .about__visual {
+    order: 1;
     min-height: 320px;
     max-width: 100%;
-    margin-bottom: 2rem;
+    margin: 0;
+  }
+
+  .about__content {
+    order: 2;
+    max-width: 100%;
   }
 
   .about__card--main {
@@ -2307,10 +2394,6 @@ ul { list-style: none; }
 
   .reservation__form {
     padding: 1.25rem;
-  }
-
-  .loader__logo {
-    font-size: 2rem;
   }
 }
 
