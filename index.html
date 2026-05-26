@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VELORA — Modern Indian & Continental fine dining in Chirala. Experience luxury culinary artistry, award-winning chefs, and unforgettable flavors.">
+  <meta name="keywords" content="VELORA, fine dining, luxury restaurant, Chirala, modern Indian cuisine, continental dining, reservations">
+  <meta name="author" content="VELORA Restaurant">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="VELORA | Fine Dining Experience">
+  <meta property="og:description" content="A luxury culinary journey crafted with passion, elegance, and unforgettable flavors.">
+  <meta property="og:type" content="website">
+  <title>VELORA | Fine Dining Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__logo">VELORA</span>
+      <div class="loader__bar"><span class="loader__progress"></span></div>
+      <p class="loader__text">Preparing your experience</p>
+    </div>
+  </div>
+
+  <!-- Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Particles -->
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="nav__logo" aria-label="VELORA Home">
+        <span class="nav__logo-text">VELORA</span>
+      </a>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#home" class="nav__link active">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#menu" class="nav__link">Menu</a></li>
+        <li><a href="#gallery" class="nav__link">Gallery</a></li>
+        <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+        <li class="nav__cta-mobile">
+          <a href="#reservation" class="btn btn--gold btn--sm">Reserve Table</a>
+        </li>
+      </ul>
+
+      <a href="#reservation" class="btn btn--gold nav__reserve">Reserve Table</a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero__bg">
+        <div class="hero__bg-track" id="heroBgTrack">
+          <div class="hero__bg-zoom">
+            <img
+              class="hero__bg-img"
+              id="heroBgImg"
+              src="images/hero.jpg"
+              alt="Luxury fine dining atmosphere at VELORA"
+              width="1920"
+              height="1080"
+              fetchpriority="high">
+          </div>
+        </div>
+        <div class="hero__bg-shimmer" aria-hidden="true"></div>
+        <div class="hero__bg-grain" aria-hidden="true"></div>
+        <div class="hero__bg-vignette" aria-hidden="true"></div>
+        <div class="hero__overlay"></div>
+      </div>
+      <div class="hero__glow hero__glow--1"></div>
+      <div class="hero__glow hero__glow--2"></div>
+
+      <div class="hero__content container">
+        <p class="hero__eyebrow reveal">Modern Indian · Continental Fine Dining</p>
+        <h1 class="hero__title reveal reveal-delay-1">
+          <span class="hero__title-line">Experience Fine Dining</span>
+          <span class="hero__title-line hero__title-line--gold">Like Never Before</span>
+        </h1>
+        <p class="hero__subtitle reveal reveal-delay-2">
+          A luxury culinary journey crafted with passion, elegance, and unforgettable flavors.
+        </p>
+        <div class="hero__actions reveal reveal-delay-3">
+          <a href="#reservation" class="btn btn--gold">Reserve Table</a>
+          <a href="#menu" class="btn btn--outline">Explore Menu</a>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to about section">
+        <span class="hero__scroll-text">Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- About -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">Our Story</span>
+          <h2 class="section__title">Where Tradition Meets <em>Modern Luxury</em></h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__content">
+            <p class="about__lead reveal">
+              Born from a vision to redefine fine dining in Andhra Pradesh, VELORA brings together the soul of modern Indian cuisine and the refinement of continental artistry.
+            </p>
+            <p class="about__text reveal">
+              Every plate tells a story — of heritage spices reimagined, of seasonal ingredients sourced at dawn, and of a team that treats hospitality as an art form. Our chefs have trained across Mumbai, Dubai, and London, bringing world-class technique to every course.
+            </p>
+            <p class="about__text reveal">
+              Step into an atmosphere of warm amber light, curated playlists, and interiors inspired by contemporary palaces. VELORA isn't just dinner — it's an evening you'll remember.
+            </p>
+
+            <div class="about__stats">
+              <div class="stat reveal">
+                <span class="stat__number" data-target="15">0</span>
+                <span class="stat__suffix">+</span>
+                <span class="stat__label">Years Experience</span>
+              </div>
+              <div class="stat reveal reveal-delay-1">
+                <span class="stat__number" data-target="50">0</span>
+                <span class="stat__suffix">K+</span>
+                <span class="stat__label">Happy Customers</span>
+              </div>
+              <div class="stat reveal reveal-delay-2">
+                <span class="stat__number" data-target="120">0</span>
+                <span class="stat__suffix">+</span>
+                <span class="stat__label">Signature Dishes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__visual reveal">
+            <div class="about__card about__card--main">
+              <img src="images/about-chef.jpg" alt="Chef plating a signature dish" width="600" height="750" loading="lazy">
+            </div>
+            <div class="about__card about__card--float">
+              <img src="images/about-food.jpg" alt="Elegant food presentation" width="300" height="350" loading="lazy">
+            </div>
+            <div class="about__badge glass">
+              <span class="about__badge-icon">★</span>
+              <span class="about__badge-text">Award Winning<br>Culinary Team</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu section" id="menu">
+      <div class="container">
+        <div class="section__header section__header--center reveal">
+          <span class="section__eyebrow">Culinary Artistry</span>
+          <h2 class="section__title">Signature <em>Menu</em></h2>
+          <p class="section__desc">Curated selections from our master chefs — each dish a masterpiece of flavor and presentation.</p>
+        </div>
+
+        <div class="menu__filters reveal" role="tablist" aria-label="Menu categories">
+          <button class="menu__filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="menu__filter" data-filter="starters" role="tab">Starters</button>
+          <button class="menu__filter" data-filter="main" role="tab">Main Course</button>
+          <button class="menu__filter" data-filter="desserts" role="tab">Desserts</button>
+          <button class="menu__filter" data-filter="drinks" role="tab">Drinks</button>
+        </div>
+
+        <div class="menu__grid" id="menuGrid">
+          <!-- Starters -->
+          <article class="menu-card reveal" data-category="starters">
+            <div class="menu-card__image">
+              <img src="images/menu-starter-tikka.jpg" alt="Truffle Paneer Tikka" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.9</span>
+                <span class="menu-card__price">₹680</span>
+              </div>
+              <h3 class="menu-card__title">Truffle Paneer Tikka</h3>
+              <p class="menu-card__desc">Charred cottage cheese with black truffle oil, saffron dust, and micro herbs.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="starters">
+            <div class="menu-card__image">
+              <img src="images/menu-starter-salmon.jpg" alt="Atlantic Salmon Tartare" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.8</span>
+                <span class="menu-card__price">₹920</span>
+              </div>
+              <h3 class="menu-card__title">Atlantic Salmon Tartare</h3>
+              <p class="menu-card__desc">Citrus-cured salmon, avocado mousse, caper pearls, and gold leaf.</p>
+            </div>
+          </article>
+
+          <!-- Main Course -->
+          <article class="menu-card reveal" data-category="main">
+            <div class="menu-card__image">
+              <img src="images/menu-main-lamb.jpg" alt="Velora Lamb Raan" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 5.0</span>
+                <span class="menu-card__price">₹1,450</span>
+              </div>
+              <h3 class="menu-card__title">Velora Lamb Raan</h3>
+              <p class="menu-card__desc">48-hour marinated leg of lamb, smoked paprika jus, and saffron pilaf.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="main">
+            <div class="menu-card__image">
+              <img src="images/menu-main-risotto.jpg" alt="Butter Chicken Risotto" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.9</span>
+                <span class="menu-card__price">₹890</span>
+              </div>
+              <h3 class="menu-card__title">Butter Chicken Risotto</h3>
+              <p class="menu-card__desc">Creamy arborio rice infused with tandoori-spiced chicken and aged parmesan.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="main">
+            <div class="menu-card__image">
+              <img src="images/menu-main-seabass.jpg" alt="Pan-Seared Sea Bass" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.8</span>
+                <span class="menu-card__price">₹1,120</span>
+              </div>
+              <h3 class="menu-card__title">Pan-Seared Sea Bass</h3>
+              <p class="menu-card__desc">Coconut curry foam, charred baby corn, and Kerala pepper crust.</p>
+            </div>
+          </article>
+
+          <!-- Desserts -->
+          <article class="menu-card reveal" data-category="desserts">
+            <div class="menu-card__image">
+              <img src="images/menu-dessert-brulee.jpg" alt="Saffron Crème Brûlée" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.9</span>
+                <span class="menu-card__price">₹420</span>
+              </div>
+              <h3 class="menu-card__title">Saffron Crème Brûlée</h3>
+              <p class="menu-card__desc">Kashmiri saffron custard with caramelized jaggery crust and pistachio dust.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="desserts">
+            <div class="menu-card__image">
+              <img src="images/menu-dessert-chocolate.jpg" alt="Dark Chocolate Sphere" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 5.0</span>
+                <span class="menu-card__price">₹480</span>
+              </div>
+              <h3 class="menu-card__title">Dark Chocolate Sphere</h3>
+              <p class="menu-card__desc">Valrhona chocolate dome, warm raspberry coulis, and gold leaf finish.</p>
+            </div>
+          </article>
+
+          <!-- Drinks -->
+          <article class="menu-card reveal" data-category="drinks">
+            <div class="menu-card__image">
+              <img src="images/menu-drink-cocktail.jpg" alt="Velora Signature Cocktail" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.8</span>
+                <span class="menu-card__price">₹550</span>
+              </div>
+              <h3 class="menu-card__title">Velora Signature</h3>
+              <p class="menu-card__desc">Gin, rose water, cardamom bitters, and edible gold — our house masterpiece.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="drinks">
+            <div class="menu-card__image">
+              <img src="images/menu-drink-chai.jpg" alt="Royal Masala Chai" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.7</span>
+                <span class="menu-card__price">₹280</span>
+              </div>
+              <h3 class="menu-card__title">Royal Masala Chai</h3>
+              <p class="menu-card__desc">Slow-brewed Assam tea with hand-ground spices, served in copper kettle.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery section" id="gallery">
+      <div class="container">
+        <div class="section__header section__header--center reveal">
+          <span class="section__eyebrow">Visual Journey</span>
+          <h2 class="section__title">The <em>Gallery</em></h2>
+        </div>
+      </div>
+
+      <div class="gallery__grid">
+        <div class="gallery__item reveal">
+          <img src="images/gallery-plated.jpg" alt="Gourmet plated dish" loading="lazy">
+          <div class="gallery__overlay"><span>Signature Plating</span></div>
+        </div>
+        <div class="gallery__item gallery__item--tall reveal">
+          <img src="images/gallery-interior.jpg" alt="Restaurant interior" loading="lazy">
+          <div class="gallery__overlay"><span>Luxury Interiors</span></div>
+        </div>
+        <div class="gallery__item reveal">
+          <img src="images/gallery-chef.jpg" alt="Chef cooking" loading="lazy">
+          <div class="gallery__overlay"><span>Chef's Kitchen</span></div>
+        </div>
+        <div class="gallery__item reveal">
+          <img src="images/gallery-dining.jpg" alt="Fine dining experience" loading="lazy">
+          <div class="gallery__overlay"><span>Dining Experience</span></div>
+        </div>
+        <div class="gallery__item gallery__item--wide reveal">
+          <img src="images/gallery-ambiance.jpg" alt="Elegant restaurant ambiance" loading="lazy">
+          <div class="gallery__overlay"><span>Evening Ambiance</span></div>
+        </div>
+        <div class="gallery__item reveal">
+          <img src="images/gallery-gourmet.jpg" alt="Colorful gourmet food" loading="lazy">
+          <div class="gallery__overlay"><span>Artisan Cuisine</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section__header section__header--center reveal">
+          <span class="section__eyebrow">The VELORA Difference</span>
+          <h2 class="section__title">Why Choose <em>Us</em></h2>
+        </div>
+
+        <div class="features__grid">
+          <div class="feature-card glass reveal">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Fresh Ingredients</h3>
+            <p>Farm-to-table sourcing daily from local producers and premium importers.</p>
+          </div>
+          <div class="feature-card glass reveal reveal-delay-1">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15l-3-3h6l-3 3z"/><circle cx="12" cy="8" r="6"/><path d="M8 21h8"/></svg>
+            </div>
+            <h3>Award Winning Chefs</h3>
+            <p>Our culinary team brings Michelin-trained expertise to every plate.</p>
+          </div>
+          <div class="feature-card glass reveal reveal-delay-2">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <h3>Luxury Ambience</h3>
+            <p>Immersive interiors, ambient lighting, and curated soundscapes.</p>
+          </div>
+          <div class="feature-card glass reveal">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <h3>Fast Reservation</h3>
+            <p>Book your table in seconds — instant confirmation via SMS.</p>
+          </div>
+          <div class="feature-card glass reveal reveal-delay-1">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3>Live Music Nights</h3>
+            <p>Jazz, acoustic, and classical performances every Friday & Saturday.</p>
+          </div>
+          <div class="feature-card glass reveal reveal-delay-2">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Premium Service</h3>
+            <p>White-glove hospitality with personalized attention to every guest.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section" id="testimonials">
+      <div class="container">
+        <div class="section__header section__header--center reveal">
+          <span class="section__eyebrow">Guest Voices</span>
+          <h2 class="section__title">What Our <em>Guests Say</em></h2>
+        </div>
+
+        <div class="testimonials__slider reveal">
+          <div class="testimonials__track" id="testimonialTrack">
+            <article class="testimonial-card glass active">
+              <div class="testimonial-card__stars">★★★★★</div>
+              <blockquote>
+                "VELORA redefined what fine dining means in Chirala. The lamb raan was transcendent, and the service felt like a five-star hotel. We'll be back every anniversary."
+              </blockquote>
+              <div class="testimonial-card__author">
+                <img src="images/avatar-priya.jpg" alt="Priya Sharma" width="56" height="56" loading="lazy">
+                <div>
+                  <strong>Priya Sharma</strong>
+                  <span>Food Blogger · Hyderabad</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass">
+              <div class="testimonial-card__stars">★★★★★</div>
+              <blockquote>
+                "The ambiance alone is worth the visit — dark, elegant, cinematic. But the butter chicken risotto? Absolutely unforgettable. Perfect date night spot."
+              </blockquote>
+              <div class="testimonial-card__author">
+                <img src="images/avatar-arjun.jpg" alt="Arjun Reddy" width="56" height="56" loading="lazy">
+                <div>
+                  <strong>Arjun Reddy</strong>
+                  <span>Entrepreneur · Vijayawada</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass">
+              <div class="testimonial-card__stars">★★★★★</div>
+              <blockquote>
+                "We hosted our company's dinner here for 40 guests. Flawless execution, stunning presentation, and the live music on Saturday was the perfect touch."
+              </blockquote>
+              <div class="testimonial-card__author">
+                <img src="images/avatar-meera.jpg" alt="Meera Krishnan" width="56" height="56" loading="lazy">
+                <div>
+                  <strong>Meera Krishnan</strong>
+                  <span>Marketing Director · Chennai</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass">
+              <div class="testimonial-card__stars">★★★★★</div>
+              <blockquote>
+                "As someone who's dined at restaurants across Europe, VELORA holds its own. The cocktail program is exceptional, and the staff remembers your preferences."
+              </blockquote>
+              <div class="testimonial-card__author">
+                <img src="images/avatar-david.jpg" alt="David Mitchell" width="56" height="56" loading="lazy">
+                <div>
+                  <strong>David Mitchell</strong>
+                  <span>Travel Writer · London</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="testimonials__nav">
+            <button class="testimonials__btn" id="testimonialPrev" aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="testimonials__dots" id="testimonialDots"></div>
+            <button class="testimonials__btn" id="testimonialNext" aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation -->
+    <section class="reservation section" id="reservation">
+      <div class="container">
+        <div class="reservation__wrapper">
+          <div class="reservation__info reveal">
+            <span class="section__eyebrow">Book Your Table</span>
+            <h2 class="section__title">Reserve Your <em>Experience</em></h2>
+            <p>Secure your evening at VELORA. We recommend booking 48 hours in advance for weekends and special occasions.</p>
+            <ul class="reservation__perks">
+              <li>Instant confirmation</li>
+              <li>Private dining available</li>
+              <li>Custom celebration packages</li>
+            </ul>
+          </div>
+
+          <form class="reservation__form glass reveal" id="reservationForm" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guests">Guests</label>
+                <select id="guests" name="guests" required>
+                  <option value="">Select</option>
+                  <option value="1">1 Guest</option>
+                  <option value="2">2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="7+">7+ Guests</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="time">Time</label>
+              <select id="time" name="time" required>
+                <option value="">Select time</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="12:30">12:30 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="13:30">1:30 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="19:30">7:30 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option>
+                <option value="21:30">9:30 PM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="request">Special Request</label>
+              <textarea id="request" name="request" rows="3" placeholder="Allergies, celebrations, seating preferences..."></textarea>
+            </div>
+            <button type="submit" class="btn btn--gold btn--full">Confirm Reservation</button>
+            <p class="form-success" id="formSuccess" hidden>Thank you! Your reservation request has been received. We'll confirm shortly.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section__header section__header--center reveal">
+          <span class="section__eyebrow">Visit Us</span>
+          <h2 class="section__title">Get in <em>Touch</em></h2>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__info reveal">
+            <div class="contact__card glass">
+              <div class="contact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h3>Address</h3>
+                <p>Chirala, Andhra Pradesh, India</p>
+              </div>
+            </div>
+            <div class="contact__card glass">
+              <div class="contact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <h3>Phone</h3>
+                <a href="tel:+919381014939">+91 93810 14939</a>
+              </div>
+            </div>
+            <div class="contact__card glass">
+              <div class="contact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+              </div>
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:venkatmunagapati897@gmail.com">venkatmunagapati897@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact__card glass">
+              <div class="contact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div>
+                <h3>Opening Hours</h3>
+                <p>Mon – Thu: 12:00 PM – 10:30 PM<br>Fri – Sun: 12:00 PM – 11:30 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__map reveal">
+            <iframe
+              title="VELORA Restaurant Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d243647.87683984938!2d80.3521!3d15.8239!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4f8b8b8b8b8b8b%3A0x0!2sChirala%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#home" class="footer__logo">VELORA</a>
+          <p>Modern Indian & Continental fine dining. Where every meal becomes a memory.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reservation">Reservations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__newsletter">
+          <h4>Newsletter</h4>
+          <p>Exclusive offers & seasonal menu updates.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+            <button type="submit" class="btn btn--gold btn--sm">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 VELORA Restaurant. All rights reserved.</p>
+        <p>Crafted with passion in Chirala, India</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Actions -->
+  <a href="#reservation" class="fab fab--reserve" id="fabReserve" aria-label="Reserve a table">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>Reserve</span>
+  </a>
+
+  <a href="https://wa.me/919381014939" class="fab fab--whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.89-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
