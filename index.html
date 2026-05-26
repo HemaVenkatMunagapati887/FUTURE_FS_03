@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="VELORA — Modern Indian & Continental fine dining in Chirala. Experience luxury culinary artistry, award-winning chefs, and unforgettable flavors.">
   <meta name="keywords" content="VELORA, fine dining, luxury restaurant, Chirala, modern Indian cuisine, continental dining, reservations">
   <meta name="author" content="VELORA Restaurant">
@@ -32,15 +35,18 @@
   <!-- Scroll Progress -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Particles -->
-  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
-
   <!-- Navigation -->
   <header class="header" id="header">
     <nav class="nav container" aria-label="Main navigation">
       <a href="#home" class="nav__logo" aria-label="VELORA Home">
         <span class="nav__logo-text">VELORA</span>
       </a>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
 
       <ul class="nav__menu" id="navMenu">
         <li><a href="#home" class="nav__link active">Home</a></li>
@@ -49,63 +55,50 @@
         <li><a href="#gallery" class="nav__link">Gallery</a></li>
         <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
         <li><a href="#contact" class="nav__link">Contact</a></li>
-        <li class="nav__cta-mobile">
-          <a href="#reservation" class="btn btn--gold btn--sm">Reserve Table</a>
-        </li>
       </ul>
-
-      <a href="#reservation" class="btn btn--gold nav__reserve">Reserve Table</a>
-
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </nav>
   </header>
+  <div class="nav__backdrop" id="navBackdrop" aria-hidden="true"></div>
 
   <main>
     <!-- Hero -->
     <section class="hero" id="home">
       <div class="hero__bg">
-        <div class="hero__bg-track" id="heroBgTrack">
-          <div class="hero__bg-zoom">
-            <img
-              class="hero__bg-img"
-              id="heroBgImg"
-              src="images/hero.jpg"
-              alt="Luxury fine dining atmosphere at VELORA"
-              width="1920"
-              height="1080"
-              fetchpriority="high">
-          </div>
-        </div>
-        <div class="hero__bg-shimmer" aria-hidden="true"></div>
-        <div class="hero__bg-grain" aria-hidden="true"></div>
-        <div class="hero__bg-vignette" aria-hidden="true"></div>
+        <img
+          class="hero__bg-img"
+          id="heroBgImg"
+          src="images/hero.jpg"
+          alt="Luxury fine dining atmosphere at VELORA"
+          width="1920"
+          height="1080"
+          fetchpriority="high">
         <div class="hero__overlay"></div>
       </div>
-      <div class="hero__glow hero__glow--1"></div>
-      <div class="hero__glow hero__glow--2"></div>
 
       <div class="hero__content container">
-        <p class="hero__eyebrow reveal">Modern Indian · Continental Fine Dining</p>
+        <p class="hero__eyebrow reveal">
+          <span class="hero__eyebrow-diamond" aria-hidden="true">✦</span>
+          <span class="hero__eyebrow-text">Modern Indian &times; Continental</span>
+          <span class="hero__eyebrow-diamond" aria-hidden="true">✦</span>
+        </p>
         <h1 class="hero__title reveal reveal-delay-1">
           <span class="hero__title-line">Experience Fine Dining</span>
           <span class="hero__title-line hero__title-line--gold">Like Never Before</span>
         </h1>
         <p class="hero__subtitle reveal reveal-delay-2">
-          A luxury culinary journey crafted with passion, elegance, and unforgettable flavors.
+          A luxury culinary journey crafted with passion, elegance, and unforgettable flavors — presented by Chef Vicky and the VELORA atelier.
         </p>
         <div class="hero__actions reveal reveal-delay-3">
-          <a href="#reservation" class="btn btn--gold">Reserve Table</a>
-          <a href="#menu" class="btn btn--outline">Explore Menu</a>
+          <a href="#reservation" class="btn btn--gold btn--hero">Reserve Table</a>
+          <a href="#menu" class="btn btn--outline btn--hero">Explore Menu</a>
         </div>
       </div>
 
       <a href="#about" class="hero__scroll" aria-label="Scroll to about section">
         <span class="hero__scroll-text">Scroll</span>
-        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
       </a>
     </section>
 
@@ -117,47 +110,45 @@
           <h2 class="section__title">Where Tradition Meets <em>Modern Luxury</em></h2>
         </div>
 
-        <div class="about__grid">
-          <div class="about__content">
-            <p class="about__lead reveal">
-              Born from a vision to redefine fine dining in Andhra Pradesh, VELORA brings together the soul of modern Indian cuisine and the refinement of continental artistry.
-            </p>
-            <p class="about__text reveal">
-              Every plate tells a story — of heritage spices reimagined, of seasonal ingredients sourced at dawn, and of a team that treats hospitality as an art form. Our chefs have trained across Mumbai, Dubai, and London, bringing world-class technique to every course.
-            </p>
-            <p class="about__text reveal">
-              Step into an atmosphere of warm amber light, curated playlists, and interiors inspired by contemporary palaces. VELORA isn't just dinner — it's an evening you'll remember.
-            </p>
-
-            <div class="about__stats">
-              <div class="stat reveal">
-                <span class="stat__number" data-target="15">0</span>
-                <span class="stat__suffix">+</span>
-                <span class="stat__label">Years Experience</span>
-              </div>
-              <div class="stat reveal reveal-delay-1">
-                <span class="stat__number" data-target="50">0</span>
-                <span class="stat__suffix">K+</span>
-                <span class="stat__label">Happy Customers</span>
-              </div>
-              <div class="stat reveal reveal-delay-2">
-                <span class="stat__number" data-target="120">0</span>
-                <span class="stat__suffix">+</span>
-                <span class="stat__label">Signature Dishes</span>
-              </div>
-            </div>
+        <div class="about__visual reveal">
+          <div class="about__card about__card--main">
+            <img src="images/about-chef.jpg" alt="VELORA luxury dining terrace" width="600" height="750" loading="lazy">
           </div>
+          <div class="about__card about__card--float">
+            <img src="images/about-food.jpg" alt="Signature gourmet dish" width="300" height="350" loading="lazy">
+          </div>
+          <div class="about__badge glass">
+            <span class="about__badge-icon">★</span>
+            <span class="about__badge-text">Award Winning<br>Culinary Team</span>
+          </div>
+        </div>
 
-          <div class="about__visual reveal">
-            <div class="about__card about__card--main">
-              <img src="images/about-chef.jpg" alt="Chef plating a signature dish" width="600" height="750" loading="lazy">
+        <div class="about__content">
+          <p class="about__lead reveal">
+            Born from a vision to redefine fine dining in Andhra Pradesh, VELORA brings together the soul of modern Indian cuisine and the refinement of continental artistry.
+          </p>
+          <p class="about__text reveal">
+            Every plate tells a story — of heritage spices reimagined, of seasonal ingredients sourced at dawn, and of a team that treats hospitality as an art form. Our chefs have trained across Mumbai, Dubai, and London, bringing world-class technique to every course.
+          </p>
+          <p class="about__text reveal">
+            Step into an atmosphere of warm amber light, curated playlists, and interiors inspired by contemporary palaces. VELORA isn't just dinner — it's an evening you'll remember.
+          </p>
+
+          <div class="about__stats">
+            <div class="stat reveal">
+              <span class="stat__number" data-target="15">0</span>
+              <span class="stat__suffix">+</span>
+              <span class="stat__label">Years Experience</span>
             </div>
-            <div class="about__card about__card--float">
-              <img src="images/about-food.jpg" alt="Elegant food presentation" width="300" height="350" loading="lazy">
+            <div class="stat reveal reveal-delay-1">
+              <span class="stat__number" data-target="50">0</span>
+              <span class="stat__suffix">K+</span>
+              <span class="stat__label">Happy Customers</span>
             </div>
-            <div class="about__badge glass">
-              <span class="about__badge-icon">★</span>
-              <span class="about__badge-text">Award Winning<br>Culinary Team</span>
+            <div class="stat reveal reveal-delay-2">
+              <span class="stat__number" data-target="120">0</span>
+              <span class="stat__suffix">+</span>
+              <span class="stat__label">Signature Dishes</span>
             </div>
           </div>
         </div>
@@ -176,7 +167,9 @@
         <div class="menu__filters reveal" role="tablist" aria-label="Menu categories">
           <button class="menu__filter active" data-filter="all" role="tab" aria-selected="true">All</button>
           <button class="menu__filter" data-filter="starters" role="tab">Starters</button>
-          <button class="menu__filter" data-filter="main" role="tab">Main Course</button>
+          <button class="menu__filter" data-filter="rice" role="tab">Rice</button>
+          <button class="menu__filter" data-filter="curry" role="tab">Curry</button>
+          <button class="menu__filter" data-filter="main" role="tab">Main</button>
           <button class="menu__filter" data-filter="desserts" role="tab">Desserts</button>
           <button class="menu__filter" data-filter="drinks" role="tab">Drinks</button>
         </div>
@@ -185,7 +178,7 @@
           <!-- Starters -->
           <article class="menu-card reveal" data-category="starters">
             <div class="menu-card__image">
-              <img src="images/menu-starter-tikka.jpg" alt="Truffle Paneer Tikka" loading="lazy">
+              <img src="images/menu-scallops.png" alt="Seared Scallops" loading="lazy">
               <div class="menu-card__overlay"></div>
             </div>
             <div class="menu-card__body">
@@ -213,10 +206,147 @@
             </div>
           </article>
 
+          <article class="menu-card reveal" data-category="starters">
+            <div class="menu-card__image">
+              <img src="images/menu-starter-tikka.jpg" alt="Truffle Paneer Tikka" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.9</span>
+                <span class="menu-card__price">₹720</span>
+              </div>
+              <h3 class="menu-card__title">Tandoori Paneer Tikka</h3>
+              <p class="menu-card__desc">Smoky charred paneer with hung curd marinade and royal spice blend.</p>
+            </div>
+          </article>
+
+          <!-- Rice -->
+          <article class="menu-card reveal" data-category="rice">
+            <div class="menu-card__image">
+              <img src="images/menu-main-risotto.jpg" alt="Saffron Basmati Pulao" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.9</span>
+                <span class="menu-card__price">₹480</span>
+              </div>
+              <h3 class="menu-card__title">Saffron Basmati Pulao</h3>
+              <p class="menu-card__desc">Aged basmati rice tempered with saffron, whole spices, and ghee.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="rice">
+            <div class="menu-card__image">
+              <img src="images/gallery-gourmet.jpg" alt="Royal Dum Biryani" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 5.0</span>
+                <span class="menu-card__price">₹650</span>
+              </div>
+              <h3 class="menu-card__title">Royal Dum Biryani</h3>
+              <p class="menu-card__desc">Layered fragrant rice slow-cooked with caramelized onions and herbs.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="rice">
+            <div class="menu-card__image">
+              <img src="images/gallery-plated.jpg" alt="Hyderabadi Chicken Biryani" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.9</span>
+                <span class="menu-card__price">₹780</span>
+              </div>
+              <h3 class="menu-card__title">Hyderabadi Chicken Biryani</h3>
+              <p class="menu-card__desc">Long-grain rice with tender chicken, saffron, and hand-ground masala.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="rice">
+            <div class="menu-card__image">
+              <img src="images/gallery-dining.jpg" alt="Jeera Rice" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.8</span>
+                <span class="menu-card__price">₹320</span>
+              </div>
+              <h3 class="menu-card__title">Velora Jeera Rice</h3>
+              <p class="menu-card__desc">Fluffy basmati tossed with cumin, bay leaf, and browned onions.</p>
+            </div>
+          </article>
+
+          <!-- Curry -->
+          <article class="menu-card reveal" data-category="curry">
+            <div class="menu-card__image">
+              <img src="images/menu-butter-chicken.png" alt="Velora Butter Chicken" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 5.0</span>
+                <span class="menu-card__price">₹580</span>
+              </div>
+              <h3 class="menu-card__title">Velora Butter Chicken</h3>
+              <p class="menu-card__desc">Silky tomato-cashew gravy with tandoori chicken and fenugreek.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="curry">
+            <div class="menu-card__image">
+              <img src="images/menu-main-lamb.jpg" alt="Lamb Rogan Josh" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.9</span>
+                <span class="menu-card__price">₹720</span>
+              </div>
+              <h3 class="menu-card__title">Lamb Rogan Josh</h3>
+              <p class="menu-card__desc">Slow-braised Kashmiri lamb in aromatic red chili and yogurt gravy.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="curry">
+            <div class="menu-card__image">
+              <img src="images/menu-main-seabass.jpg" alt="Malabar Fish Curry" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.8</span>
+                <span class="menu-card__price">₹690</span>
+              </div>
+              <h3 class="menu-card__title">Malabar Fish Curry</h3>
+              <p class="menu-card__desc">Coastal coconut curry with curry leaves, kokum, and fresh sea bass.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="curry">
+            <div class="menu-card__image">
+              <img src="images/menu-galouti.png" alt="Paneer Makhani Curry" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.9</span>
+                <span class="menu-card__price">₹520</span>
+              </div>
+              <h3 class="menu-card__title">Paneer Makhani Curry</h3>
+              <p class="menu-card__desc">Creamy tomato-butter sauce with charred paneer and kasuri methi.</p>
+            </div>
+          </article>
+
           <!-- Main Course -->
           <article class="menu-card reveal" data-category="main">
             <div class="menu-card__image">
-              <img src="images/menu-main-lamb.jpg" alt="Velora Lamb Raan" loading="lazy">
+              <img src="images/menu-steak.png" alt="Velora Lamb Raan" loading="lazy">
               <div class="menu-card__overlay"></div>
             </div>
             <div class="menu-card__body">
@@ -226,36 +356,6 @@
               </div>
               <h3 class="menu-card__title">Velora Lamb Raan</h3>
               <p class="menu-card__desc">48-hour marinated leg of lamb, smoked paprika jus, and saffron pilaf.</p>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" data-category="main">
-            <div class="menu-card__image">
-              <img src="images/menu-main-risotto.jpg" alt="Butter Chicken Risotto" loading="lazy">
-              <div class="menu-card__overlay"></div>
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__meta">
-                <span class="menu-card__rating">★ 4.9</span>
-                <span class="menu-card__price">₹890</span>
-              </div>
-              <h3 class="menu-card__title">Butter Chicken Risotto</h3>
-              <p class="menu-card__desc">Creamy arborio rice infused with tandoori-spiced chicken and aged parmesan.</p>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" data-category="main">
-            <div class="menu-card__image">
-              <img src="images/menu-main-seabass.jpg" alt="Pan-Seared Sea Bass" loading="lazy">
-              <div class="menu-card__overlay"></div>
-            </div>
-            <div class="menu-card__body">
-              <div class="menu-card__meta">
-                <span class="menu-card__rating">★ 4.8</span>
-                <span class="menu-card__price">₹1,120</span>
-              </div>
-              <h3 class="menu-card__title">Pan-Seared Sea Bass</h3>
-              <p class="menu-card__desc">Coconut curry foam, charred baby corn, and Kerala pepper crust.</p>
             </div>
           </article>
 
@@ -293,7 +393,7 @@
           <!-- Drinks -->
           <article class="menu-card reveal" data-category="drinks">
             <div class="menu-card__image">
-              <img src="images/menu-drink-cocktail.jpg" alt="Velora Signature Cocktail" loading="lazy">
+              <img src="images/menu-drink-smoky.png" alt="Velora Signature Cocktail" loading="lazy">
               <div class="menu-card__overlay"></div>
             </div>
             <div class="menu-card__body">
@@ -303,6 +403,21 @@
               </div>
               <h3 class="menu-card__title">Velora Signature</h3>
               <p class="menu-card__desc">Gin, rose water, cardamom bitters, and edible gold — our house masterpiece.</p>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="drinks">
+            <div class="menu-card__image">
+              <img src="images/menu-drink-cocktail.jpg" alt="Velora Signature Cocktail" loading="lazy">
+              <div class="menu-card__overlay"></div>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__meta">
+                <span class="menu-card__rating">★ 4.8</span>
+                <span class="menu-card__price">₹550</span>
+              </div>
+              <h3 class="menu-card__title">Velora Classic Cocktail</h3>
+              <p class="menu-card__desc">House blend spirits with citrus, bitters, and a gold sugar rim.</p>
             </div>
           </article>
 
@@ -334,29 +449,37 @@
       </div>
 
       <div class="gallery__grid">
-        <div class="gallery__item reveal">
-          <img src="images/gallery-plated.jpg" alt="Gourmet plated dish" loading="lazy">
-          <div class="gallery__overlay"><span>Signature Plating</span></div>
-        </div>
         <div class="gallery__item gallery__item--tall reveal">
-          <img src="images/gallery-interior.jpg" alt="Restaurant interior" loading="lazy">
+          <img src="images/gallery-interior.png" alt="Restaurant interior" loading="lazy">
           <div class="gallery__overlay"><span>Luxury Interiors</span></div>
         </div>
         <div class="gallery__item reveal">
-          <img src="images/gallery-chef.jpg" alt="Chef cooking" loading="lazy">
-          <div class="gallery__overlay"><span>Chef's Kitchen</span></div>
+          <img src="images/gallery-chef-plating.png" alt="Chef plating a dish" loading="lazy">
+          <div class="gallery__overlay"><span>Chef's Artistry</span></div>
         </div>
         <div class="gallery__item reveal">
-          <img src="images/gallery-dining.jpg" alt="Fine dining experience" loading="lazy">
-          <div class="gallery__overlay"><span>Dining Experience</span></div>
+          <img src="images/gallery-date-night.png" alt="Romantic fine dining" loading="lazy">
+          <div class="gallery__overlay"><span>Date Night</span></div>
+        </div>
+        <div class="gallery__item reveal">
+          <img src="images/gallery-chef.jpg" alt="Chef at work" loading="lazy">
+          <div class="gallery__overlay"><span>Chef at Work</span></div>
         </div>
         <div class="gallery__item gallery__item--wide reveal">
-          <img src="images/gallery-ambiance.jpg" alt="Elegant restaurant ambiance" loading="lazy">
+          <img src="images/gallery-ambiance.jpg" alt="Evening restaurant ambiance" loading="lazy">
           <div class="gallery__overlay"><span>Evening Ambiance</span></div>
         </div>
         <div class="gallery__item reveal">
-          <img src="images/gallery-gourmet.jpg" alt="Colorful gourmet food" loading="lazy">
-          <div class="gallery__overlay"><span>Artisan Cuisine</span></div>
+          <img src="images/menu-dessert-dome.png" alt="Dessert artistry" loading="lazy">
+          <div class="gallery__overlay"><span>Dessert Artistry</span></div>
+        </div>
+        <div class="gallery__item reveal">
+          <img src="images/gallery-wine.png" alt="Wine pairing" loading="lazy">
+          <div class="gallery__overlay"><span>Wine Pairing</span></div>
+        </div>
+        <div class="gallery__item reveal">
+          <img src="images/gallery-interior.jpg" alt="Dining room detail" loading="lazy">
+          <div class="gallery__overlay"><span>Elegant Dining Room</span></div>
         </div>
       </div>
     </section>
